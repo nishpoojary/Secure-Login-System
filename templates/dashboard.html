@@ -1,0 +1,676 @@
+{% extends "base.html" %}
+
+{% block title %}Security Dashboard | SecureAuth{% endblock %}
+
+{% block content %}
+
+<section class="dashboard">
+
+    <!-- =========================
+         DASHBOARD HEADER
+    ========================== -->
+
+    <header class="dashboard-hero">
+
+        <div class="dashboard-welcome">
+
+            <span class="eyebrow">
+                SECUREAUTH / SECURITY CENTER
+            </span>
+
+            <h1>
+                Welcome, <span>{{ user.username }}</span>
+            </h1>
+
+            <p>
+                Review your account protection, authentication status,
+                and active security controls.
+            </p>
+
+        </div>
+
+        <div class="system-status-card">
+
+            <div class="system-status-icon">
+                ✓
+            </div>
+
+            <div>
+                <small>ACCOUNT STATUS</small>
+                <strong>Protected</strong>
+            </div>
+
+            <span class="status-dot"></span>
+
+        </div>
+
+    </header>
+
+
+    <!-- =========================
+         SECURITY OVERVIEW
+    ========================== -->
+
+    <div class="dashboard-overview">
+
+        <!-- SECURITY SCORE -->
+
+        <article class="security-score-card">
+
+            <div class="score-ring">
+
+                <div class="score-ring-inner">
+
+                    <strong>
+                        {% if two_factor_enabled %}
+                            95
+                        {% else %}
+                            80
+                        {% endif %}
+                    </strong>
+
+                    <span>/100</span>
+
+                </div>
+
+            </div>
+
+            <div class="score-content">
+
+                <span class="eyebrow">
+                    SECURITY SCORE
+                </span>
+
+                {% if two_factor_enabled %}
+
+                    <h2>
+                        Excellent Protection
+                    </h2>
+
+                    <p>
+                        Your account has strong authentication
+                        protection including two-factor authentication.
+                    </p>
+
+                {% else %}
+
+                    <h2>
+                        Good Protection
+                    </h2>
+
+                    <p>
+                        Your account is protected, but enabling
+                        two-factor authentication will improve
+                        account security.
+                    </p>
+
+                {% endif %}
+
+                <div class="security-progress">
+
+                    <div
+                        class="security-progress-bar
+                        {% if two_factor_enabled %}score-95{% else %}score-80{% endif %}">
+                    </div>
+
+                </div>
+
+                <div class="progress-labels">
+
+                    <span>
+                        Protection strength
+                    </span>
+
+                    <strong>
+                        {% if two_factor_enabled %}
+                            95%
+                        {% else %}
+                            80%
+                        {% endif %}
+                    </strong>
+
+                </div>
+
+            </div>
+
+        </article>
+
+
+        <!-- ACCOUNT -->
+
+        <article class="account-card">
+
+            <div class="account-avatar">
+                {{ user.username[0] | upper }}
+            </div>
+
+            <div class="account-information">
+
+                <span class="eyebrow">
+                    AUTHENTICATED USER
+                </span>
+
+                <h2>
+                    {{ user.username }}
+                </h2>
+
+                {% if user.email %}
+
+                    <p>
+                        {{ user.email }}
+                    </p>
+
+                {% endif %}
+
+                <div class="account-badge">
+
+                    <span></span>
+
+                    Authenticated session
+
+                </div>
+
+            </div>
+
+        </article>
+
+    </div>
+
+
+    <!-- =========================
+         PROTECTION LAYERS
+    ========================== -->
+
+    <div class="dashboard-section-heading">
+
+        <div>
+
+            <span class="eyebrow">
+                PROTECTION LAYERS
+            </span>
+
+            <h2>
+                Account Security
+            </h2>
+
+        </div>
+
+        <span class="security-layer-count">
+            4 SECURITY CONTROLS
+        </span>
+
+    </div>
+
+
+    <div class="dashboard-security-grid">
+
+        <!-- PASSWORD -->
+
+        <article class="dashboard-security-card">
+
+            <div class="dashboard-card-top">
+
+                <div class="dashboard-security-icon">
+                    🔐
+                </div>
+
+                <span class="security-state active">
+                    ACTIVE
+                </span>
+
+            </div>
+
+            <span class="dashboard-card-label">
+                PASSWORD SECURITY
+            </span>
+
+            <h3>
+                bcrypt Protected
+            </h3>
+
+            <p>
+                Your password is protected using secure
+                one-way password hashing.
+            </p>
+
+            <div class="security-card-footer">
+
+                <span class="mini-status-dot"></span>
+
+                Password hashing active
+
+            </div>
+
+        </article>
+
+
+        <!-- SESSION -->
+
+        <article class="dashboard-security-card">
+
+            <div class="dashboard-card-top">
+
+                <div class="dashboard-security-icon">
+                    🛡
+                </div>
+
+                <span class="security-state active">
+                    ACTIVE
+                </span>
+
+            </div>
+
+            <span class="dashboard-card-label">
+                SESSION SECURITY
+            </span>
+
+            <h3>
+                Secure Session
+            </h3>
+
+            <p>
+                Your authenticated state is maintained
+                using protected Flask sessions.
+            </p>
+
+            <div class="security-card-footer">
+
+                <span class="mini-status-dot"></span>
+
+                Session authenticated
+
+            </div>
+
+        </article>
+
+
+        <!-- RATE LIMITING -->
+
+        <article class="dashboard-security-card">
+
+            <div class="dashboard-card-top">
+
+                <div class="dashboard-security-icon">
+                    ⚡
+                </div>
+
+                <span class="security-state active">
+                    ACTIVE
+                </span>
+
+            </div>
+
+            <span class="dashboard-card-label">
+                LOGIN DEFENSE
+            </span>
+
+            <h3>
+                Rate Limited
+            </h3>
+
+            <p>
+                Repeated authentication requests are restricted
+                to reduce brute-force login attempts.
+            </p>
+
+            <div class="security-card-footer">
+
+                <span class="mini-status-dot"></span>
+
+                Request protection enabled
+
+            </div>
+
+        </article>
+
+
+        <!-- 2FA -->
+
+        <article class="dashboard-security-card">
+
+            <div class="dashboard-card-top">
+
+                <div class="dashboard-security-icon">
+                    ◈
+                </div>
+
+                {% if two_factor_enabled %}
+
+                    <span class="security-state active">
+                        ENABLED
+                    </span>
+
+                {% else %}
+
+                    <span class="security-state recommended">
+                        RECOMMENDED
+                    </span>
+
+                {% endif %}
+
+            </div>
+
+            <span class="dashboard-card-label">
+                TWO-FACTOR AUTHENTICATION
+            </span>
+
+            {% if two_factor_enabled %}
+
+                <h3>
+                    Authenticator Enabled
+                </h3>
+
+                <p>
+                    Your account requires an additional
+                    authenticator verification code during login.
+                </p>
+
+                <div class="security-card-footer">
+
+                    <span class="mini-status-dot"></span>
+
+                    Additional verification active
+
+                </div>
+
+            {% else %}
+
+                <h3>
+                    Add More Protection
+                </h3>
+
+                <p>
+                    Enable an authenticator app to protect your
+                    account even if your password is compromised.
+                </p>
+
+                <a
+                    href="{{ url_for('two_factor.setup') }}"
+                    class="security-action-link"
+                >
+                    Enable 2FA
+
+                    <span>
+                        →
+                    </span>
+                </a>
+
+            {% endif %}
+
+        </article>
+
+    </div>
+
+
+    <!-- =========================
+         LOWER DASHBOARD
+    ========================== -->
+
+    <div class="dashboard-bottom-grid">
+
+        <!-- SECURITY ACTIVITY -->
+
+        <article class="activity-panel">
+
+            <div class="panel-header">
+
+                <div>
+
+                    <span class="eyebrow">
+                        SECURITY ACTIVITY
+                    </span>
+
+                    <h2>
+                        Protection Status
+                    </h2>
+
+                </div>
+
+                <span class="live-badge">
+
+                    <span></span>
+
+                    LIVE
+
+                </span>
+
+            </div>
+
+
+            <div class="activity-list">
+
+                <div class="activity-row">
+
+                    <div class="activity-icon">
+                        ✓
+                    </div>
+
+                    <div class="activity-details">
+
+                        <strong>
+                            Authentication successful
+                        </strong>
+
+                        <p>
+                            Secure login session established.
+                        </p>
+
+                    </div>
+
+                    <span class="activity-time">
+                        NOW
+                    </span>
+
+                </div>
+
+
+                <div class="activity-row">
+
+                    <div class="activity-icon">
+                        ✓
+                    </div>
+
+                    <div class="activity-details">
+
+                        <strong>
+                            CSRF protection active
+                        </strong>
+
+                        <p>
+                            Form requests include CSRF validation.
+                        </p>
+
+                    </div>
+
+                    <span class="activity-time">
+                        ACTIVE
+                    </span>
+
+                </div>
+
+
+                <div class="activity-row">
+
+                    <div class="activity-icon">
+                        ✓
+                    </div>
+
+                    <div class="activity-details">
+
+                        <strong>
+                            Password protection active
+                        </strong>
+
+                        <p>
+                            Credentials are protected using bcrypt.
+                        </p>
+
+                    </div>
+
+                    <span class="activity-time">
+                        ACTIVE
+                    </span>
+
+                </div>
+
+
+                <div class="activity-row">
+
+                    <div class="activity-icon {% if not two_factor_enabled %}warning{% endif %}">
+
+                        {% if two_factor_enabled %}
+                            ✓
+                        {% else %}
+                            !
+                        {% endif %}
+
+                    </div>
+
+                    <div class="activity-details">
+
+                        <strong>
+                            Two-factor authentication
+                        </strong>
+
+                        <p>
+
+                            {% if two_factor_enabled %}
+
+                                Authenticator protection is active.
+
+                            {% else %}
+
+                                Enable 2FA for stronger account security.
+
+                            {% endif %}
+
+                        </p>
+
+                    </div>
+
+                    <span
+                        class="activity-time
+                        {% if not two_factor_enabled %}warning-text{% endif %}"
+                    >
+
+                        {% if two_factor_enabled %}
+                            ACTIVE
+                        {% else %}
+                            OPTIONAL
+                        {% endif %}
+
+                    </span>
+
+                </div>
+
+            </div>
+
+        </article>
+
+
+        <!-- SECURITY ACTIONS -->
+
+        <aside class="security-actions-panel">
+
+            <span class="eyebrow">
+                SECURITY ACTIONS
+            </span>
+
+            <h2>
+                Protect Your Account
+            </h2>
+
+            <p class="action-description">
+                Manage the most important authentication
+                and account security controls.
+            </p>
+
+
+            {% if not two_factor_enabled %}
+
+                <a
+                    href="{{ url_for('two_factor.setup') }}"
+                    class="security-quick-action"
+                >
+
+                    <div class="quick-action-icon">
+                        ◈
+                    </div>
+
+                    <div>
+
+                        <strong>
+                            Enable Two-Factor Authentication
+                        </strong>
+
+                        <span>
+                            Add authenticator verification
+                        </span>
+
+                    </div>
+
+                    <span class="quick-arrow">
+                        →
+                    </span>
+
+                </a>
+
+            {% endif %}
+
+
+            <div class="security-tip">
+
+                <span class="security-tip-icon">
+                    i
+                </span>
+
+                <div>
+
+                    <strong>
+                        Security tip
+                    </strong>
+
+                    <p>
+                        Never reuse your SecureAuth password
+                        on another website.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <form
+                action="{{ url_for('auth.logout') }}"
+                method="POST"
+                class="dashboard-logout-form"
+            >
+
+                <input
+                    type="hidden"
+                    name="csrf_token"
+                    value="{{ csrf_token() }}"
+                >
+
+                <button
+                    type="submit"
+                    class="dashboard-logout-button"
+                >
+
+                    <span>
+                        ⇥
+                    </span>
+
+                    Secure Logout
+
+                </button>
+
+            </form>
+
+        </aside>
+
+    </div>
+
+</section>
+
+{% endblock %}
